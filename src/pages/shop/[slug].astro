@@ -1,0 +1,49 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import Site from '../../layouts/Site.astro';
+import { products } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const socialImage = await getImage({ src: product.image, format: 'webp' });
+---
+<Site title={product.name} description={product.description} image={socialImage.src}>
+  <div class="shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/shop/">Shop</a></li>
+        <li aria-current="page">{product.name}</li>
+      </ol>
+    </nav>
+    <article class="product">
+      <header>
+        <p class="product-status">{product.category} · Concept item</p>
+        <h1>{product.name}</h1>
+        <p>{product.description}</p>
+        <p>Unavailable to buy. Product details and options are yet to be confirmed.</p>
+      </header>
+      <figure>
+        <Picture src={product.image} alt={product.alt} widths={[240, 400, 500]}
+          sizes="(min-width: 52rem) 50vw, 92vw" formats={['avif']} fallbackFormat="webp" loading="eager" />
+        <figcaption>Illustrative mockup.</figcaption>
+      </figure>
+    </article>
+  </div>
+</Site>
+<style lang="scss">
+  .product { display: grid; gap: clamp(1.5rem, 5vw, 4rem); padding-block: 1rem var(--section-gap); }
+  .product header { align-self: center; }
+  figure { margin: 0; }
+  figcaption { margin-block-start: .5rem; }
+  .product :global(img) { width: 100%; border-radius: var(--radius); }
+  @media (min-width: 52rem) {
+    .product { grid-template-columns: 1fr 1fr; }
+  }
+</style>

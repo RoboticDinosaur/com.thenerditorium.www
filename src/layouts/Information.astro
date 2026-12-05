@@ -1,0 +1,11 @@
+---
+import Site from './Site.astro';
+interface Props { title: string; description: string; isError?: boolean }
+const { title, description, isError } = Astro.props;
+---
+<Site {title} {description} {isError}>
+  <div class="shell prose">
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</Site>

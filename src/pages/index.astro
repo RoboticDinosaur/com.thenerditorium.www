@@ -1,0 +1,62 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import workbench from '../assets/workbench.webp';
+import Catalogue from '../components/Catalogue.astro';
+import Site from '../layouts/Site.astro';
+
+const socialImage = await getImage({ src: workbench, format: 'webp' });
+const title = 'The Nerditorium | Curiosities for curious minds';
+const description = 'An independent British brand for curious minds. Explore a preview of merchandise inspired by computing, gaming, science and engineering.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'The Nerditorium',
+  url: Astro.site?.href,
+  description,
+};
+---
+<Site {title} {description} {structuredData} image={socialImage.src}>
+  <div class="shell">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading">Curiosities for curious minds.</h1>
+        <p>For the people who take things apart, look things up and keep asking how it works.</p>
+        <a class="button" href="/shop/">Explore the collection <span aria-hidden="true">→</span></a>
+      </div>
+      <Picture src={workbench} alt="Vintage desktop computer and keyboard on a warmly lit workbench"
+        widths={[320, 400, 500]} sizes="(min-width: 72rem) 37rem, (min-width: 52rem) 50vw, 92vw"
+        formats={['avif']} fallbackFormat="webp" loading="eager" fetchpriority="high" />
+    </section>
+
+    <section class="collection" aria-labelledby="collection-heading">
+      <header class="section-heading">
+        <h2 id="collection-heading">The first collection</h2>
+        <a href="/shop/">View the shop <span aria-hidden="true">→</span></a>
+      </header>
+      <p>Four merchandise concepts from The Nerditorium. Available to browse.</p>
+      <Catalogue />
+    </section>
+
+    <section class="brand-note" aria-labelledby="about-heading">
+      <h2 id="about-heading">Made of curiosity.</h2>
+      <p>The Nerditorium is an independent British brand celebrating the things people build, discover and get wonderfully absorbed in.</p>
+      <a href="/about/">About The Nerditorium <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</Site>
+<style lang="scss">
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border-radius: var(--radius); background: var(--ink); color: var(--cream); }
+  .hero-copy { padding: clamp(1.15rem, 4.2vw, 3.8rem); border-block-end: .35rem solid transparent; border-image: var(--stripe) 1; align-self: stretch; align-content: center; }
+  h1 { max-inline-size: 15ch; font-size: clamp(2.7rem, 5.6vw, 5.1rem); }
+  .hero p { max-inline-size: 32ch; font-size: clamp(1rem, 1.7vw, 1.2rem); }
+  .hero :global(picture) { display: block; min-inline-size: 0; }
+  .hero :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .collection { padding-block-end: 0; }
+  .brand-note { background: var(--sand); border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 3.5rem); margin-block: var(--section-gap); }
+  .brand-note p { max-inline-size: 58ch; }
+  @media (min-width: 52rem) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); min-block-size: 29rem; }
+    .hero :global(picture) { position: relative; }
+    .hero :global(img) { position: absolute; inset: 0; height: 100%; }
+  }
+</style>
