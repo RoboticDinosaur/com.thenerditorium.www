@@ -1,5 +1,6 @@
 ---
 import '../styles/site.scss';
+import { Font } from 'astro:assets';
 import Wordmark from '../components/Wordmark.astro';
 import { information, locale, navigation } from '../data/site';
 
@@ -22,6 +23,7 @@ const openGraphImage = image && new URL(image, Astro.site);
 <html lang={language}>
   <head>
     <meta charset="utf-8" />
+    <Font cssVariable="--font-inter" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
