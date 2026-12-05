@@ -1,0 +1,16 @@
+---
+import { Picture } from 'astro:assets';
+import { productPath, products } from '../data/products';
+---
+<ul class="grid products">
+  {products.map((product) => (
+    <li>
+      <a href={productPath(product.slug)}>
+        <Picture src={product.image} alt={product.alt} formats={['avif']} fallbackFormat="webp"
+          widths={[240, 480]} sizes="(min-width: 72rem) 17rem, (min-width: 52rem) 23vw, (min-width: 34rem) 46vw, 90vw" />
+        <span class="product-name">{product.name}</span>
+        <span class="product-status">Concept item</span>
+      </a>
+    </li>
+  ))}
+</ul>
